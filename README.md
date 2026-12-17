@@ -15,8 +15,17 @@ has not switched on for you. No APK is hosted here: Morphe patches the Gboard yo
 | Unlimited multilingual typing | on | Removes the three-language limit |
 | LiquidGboard launcher icon | on | Adaptive glass icon (background, foreground, monochrome); drops the round icon |
 
-Tested: Gboard 18.6.3.1002251336 (arm64) on an Honor Magic 8 Pro. Fingerprints use strings and shapes, not
-obfuscated names, so other builds are expected to work; anything that does not match fails loudly.
+Gboard versions (arm64, Google-signed builds):
+
+| Version | Result |
+|---|---|
+| 18.4.1.985164140 | patches, ART verify OK (hooks checked) |
+| 18.6.3.1002251336 | patches, typed on an Honor Magic 8 Pro: glass, haptics, Mods screen |
+| 18.8.4.1022711984 (beta line) | patches, ART verify OK (hooks checked) |
+| 17.0.9 (older system build) | not supported: fails loudly, nothing is patched half-way |
+
+Fingerprints use strings and shapes, not obfuscated names. Gboard 18.4 and later is the target; anything that does not
+match fails loudly instead of patching wrongly.
 
 ## Build
 
