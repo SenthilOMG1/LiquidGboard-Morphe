@@ -13,6 +13,7 @@ has not switched on for you. No APK is hosted here: Morphe patches the Gboard yo
 | Disable Gboard analytics | on | Points Gboard's Clearcut logging at a dead service action |
 | Disable Gboard telemetry components | on | Turns off Gboard's debug, bug-report and federated-training components |
 | Unlimited multilingual typing | on | Removes the three-language limit |
+| LiquidGboard launcher icon | on | Adaptive glass icon (background, foreground, monochrome); drops the round icon |
 
 Tested: Gboard 18.6.3.1002251336 (arm64) on an Honor Magic 8 Pro. Fingerprints use strings and shapes, not
 obfuscated names, so other builds are expected to work; anything that does not match fails loudly.
@@ -37,7 +38,7 @@ patches/src/main/kotlin/app/liquidgboard/patches/
   hooks/          what is inserted into Gboard's key, view, popup and keyboard-service code
   unlocks/        feature flags, signature trust, language limit, download guard
   privacy/        analytics off
-  resources/      package rename, Mods activity, settings entry, telemetry components
+  resources/      package rename, Mods activity, settings entry, telemetry components, launcher icon
   shared/         Gboard class and resource names, extension class names
 extensions/extension/   builds the helper code and the Honor stubs (stubs are compile-only)
 ```
@@ -45,7 +46,7 @@ extensions/extension/   builds the helper code and the Honor stubs (stubs are co
 ## Status
 
 Press haptics, key and popup glass, keyboard service hooks, flags, signature trust, analytics, multilingual,
-package rename and the Mods entry are done and run on a real phone. Still open: launcher icon, Rambler
+package rename, the Mods entry and the launcher icon are done and run on a real phone. Still open: Rambler
 dictation library option, 18.4.1 and beta checks, non-Honor phone check.
 
 License: GPLv3 (see LICENSE). Not affiliated with Google, Honor or the Morphe project.

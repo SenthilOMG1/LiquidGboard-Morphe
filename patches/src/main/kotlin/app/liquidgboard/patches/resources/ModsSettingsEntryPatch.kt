@@ -2,17 +2,13 @@ package app.liquidgboard.patches.resources
 
 import app.liquidgboard.patches.shared.GboardCompatibility
 import app.liquidgboard.patches.shared.GboardResources
+import app.liquidgboard.patches.shared.descendants
 import app.liquidgboard.patches.shared.patchedPackageName
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.resourceXmlOrNull
-import app.morphe.patcher.xml.XmlElement
 
 private const val FALLBACK_ICON = "@android:drawable/ic_menu_preferences"
-
-/** Every element below [this], depth first. */
-private fun XmlElement.descendants(): Sequence<XmlElement> =
-    children.asSequence().flatMap { sequenceOf(it) + it.descendants() }
 
 /**
  * Puts a "Mods" row at the top of Gboard's settings (which opens our settings screen) and removes
