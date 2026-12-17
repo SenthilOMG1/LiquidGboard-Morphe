@@ -6,6 +6,7 @@ import app.liquidgboard.patches.shared.GboardCompatibility
 import app.liquidgboard.patches.shared.liquidGboardExtensionPatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
+import app.liquidgboard.patches.shared.reportAbsent
 
 /**
  * Dictation languages are downloaded through Play Services, which refuses a re-signed Gboard.
@@ -20,7 +21,10 @@ val languageDownloadGuardPatch = bytecodePatch(
 
     execute {
         // Optional: builds without the dictation split have no queue.
-        LanguageDownloadRequestFingerprint.matchOrNull()?.method?.addInstructions(
+        val request = LanguageDownloadRequestFingerprint.matchOrNull()
+            ?: return@execute reportAbsent("Language download guard", "this Gboard build has no dictation download queue.")
+
+        request.method.addInstructions(
             0,
             """
                 invoke-static { p1, p2 }, $FLAGS->skipDownload(Ljava/lang/String;Ljava/lang/Object;)Z

@@ -7,6 +7,7 @@ import app.liquidgboard.patches.shared.ExtensionClasses.DARK_MODE
 import app.liquidgboard.patches.shared.ExtensionClasses.HAPTICS
 import app.liquidgboard.patches.shared.GboardCompatibility
 import app.liquidgboard.patches.shared.liquidGboardExtensionPatch
+import app.liquidgboard.patches.shared.reportSkipped
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
 
@@ -28,13 +29,24 @@ val imeServiceHook = bytecodePatch(
         )
 
         // Night mode must be set before Gboard reads the configuration to pick its theme.
-        ImeCreateFingerprint.matchOrNull()?.method?.addInstructions(
-            0,
-            "invoke-static { p0 }, $DARK_MODE->force(Landroid/content/Context;)V",
-        )
-        ImeConfigurationChangedFingerprint.matchOrNull()?.method?.addInstructions(
-            0,
-            "invoke-static { p0, p1 }, $DARK_MODE->force(Landroid/content/Context;Landroid/content/res/Configuration;)V",
-        )
+        val create = ImeCreateFingerprint.matchOrNull()
+        if (create == null) {
+            reportSkipped("Dark theme on service start", "The keyboard only turns dark after a configuration change.")
+        } else {
+            create.method.addInstructions(
+                0,
+                "invoke-static { p0 }, $DARK_MODE->force(Landroid/content/Context;)V",
+            )
+        }
+
+        val configurationChanged = ImeConfigurationChangedFingerprint.matchOrNull()
+        if (configurationChanged == null) {
+            reportSkipped("Dark theme on configuration change", "The keyboard only turns dark when the service starts.")
+        } else {
+            configurationChanged.method.addInstructions(
+                0,
+                "invoke-static { p0, p1 }, $DARK_MODE->force(Landroid/content/Context;Landroid/content/res/Configuration;)V",
+            )
+        }
     }
 }

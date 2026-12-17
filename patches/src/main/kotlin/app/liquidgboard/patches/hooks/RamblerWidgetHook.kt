@@ -7,6 +7,7 @@ import app.liquidgboard.patches.shared.GboardCompatibility
 import app.liquidgboard.patches.shared.liquidGboardExtensionPatch
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
+import app.liquidgboard.patches.shared.reportAbsent
 
 /**
  * The Rambler voice widget's glow follows the keyboard glass. Gboard builds without the widget
@@ -23,7 +24,8 @@ val ramblerWidgetHook = bytecodePatch(
         val notify = "invoke-static { p0 }, $GLASS->ramblerWidget(Landroid/view/View;)V"
 
         listOf(RamblerDetachedFingerprint, RamblerVisibilityFingerprint).forEach { fingerprint ->
-            val match = fingerprint.matchOrNull() ?: return@forEach
+            val match = fingerprint.matchOrNull()
+                ?: return@forEach reportAbsent("Rambler widget glow", "no Rambler voice widget in this Gboard build.")
             // Right after the super call.
             match.method.addInstructions(match.instructionMatches.first().index + 1, notify)
         }

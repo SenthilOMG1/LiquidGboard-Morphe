@@ -4,6 +4,7 @@ import app.liquidgboard.patches.fingerprints.language.ExtraLanguageLimitFingerpr
 import app.liquidgboard.patches.shared.GboardCompatibility
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.patch.bytecodePatch
+import app.liquidgboard.patches.shared.reportSkipped
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 
@@ -17,7 +18,7 @@ val multilingualLimitPatch = bytecodePatch(
 
     execute {
         val match = ExtraLanguageLimitFingerprint.matchOrNull()
-            ?: return@execute // Gboard changed this screen: keep its own limit.
+            ?: return@execute reportSkipped("Unlimited multilingual typing", "Gboard keeps its three-language limit.")
         val resultIndex = match.instructionMatches.last().index
         val register = match.method.getInstruction<OneRegisterInstruction>(resultIndex).registerA
 

@@ -6,6 +6,7 @@ import app.liquidgboard.patches.shared.GboardCompatibility
 import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.bytecodePatch
+import app.liquidgboard.patches.shared.reportSkipped
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 
 private const val DEAD_SERVICE_ACTION = "com.liquidgboard.analytics.disabled"
@@ -24,7 +25,7 @@ val analyticsOffPatch = bytecodePatch(
 
     execute {
         val match = ClearcutServiceActionFingerprint.matchOrNull()
-            ?: return@execute // Not found in this build: analytics stay as Gboard ships them.
+            ?: return@execute reportSkipped("Disable Gboard analytics", "Gboard's analytics stay on.")
         val index = match.instructionMatches.first().index
         val register = match.method.getInstruction<OneRegisterInstruction>(index).registerA
 

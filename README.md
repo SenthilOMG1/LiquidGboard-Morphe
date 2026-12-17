@@ -39,6 +39,12 @@ ANDROID_HOME=<sdk> ./gradlew buildAndroid -Plgb.helperDir=<path to LiquidGboard>
 The `.mpp` is written to `patches/build/libs/`. Apply it with Morphe Desktop or add the repo as a source in
 Morphe Manager. Gboard must be the merged (single) APK or an APKM bundle.
 
+## Reading the log
+
+Optional steps (analytics, multilingual limit, dark theme on service start, download guard, Rambler glow) skip instead of
+failing when Gboard changed that code. Skips are printed in the Morphe log as `WARNING: Skipped "<step>": ...`
+(the Rambler glow and download guard only log at info level, since some builds legitimately lack them).
+
 ## Layout
 
 ```
