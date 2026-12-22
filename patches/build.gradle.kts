@@ -13,14 +13,13 @@ plugins {
 group = "app.liquidgboard"
 
 patches {
-    // TODO: Update this section with your project details.
     about {
         name = "LiquidGboard patches"
         description = "Liquid glass, Honor haptics and Mods for Gboard"
         source = "git@github.com:SenthilOMG1/LiquidGboard-Morphe.git"
         author = "SenthilOMG1"
-        contact = "na"
-        website = "na"
+        contact = "https://github.com/SenthilOMG1/LiquidGboard-Morphe/issues"
+        website = "https://github.com/SenthilOMG1/LiquidGboard-Morphe"
         license = "GPLv3"
     }
 }

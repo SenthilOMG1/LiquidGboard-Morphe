@@ -1,8 +1,33 @@
 # LiquidGboard patches for Morphe
 
-Work in progress (private testing branch). Morphe patches that turn **your own** Gboard into LiquidGboard:
+Morphe patches that turn **your own** Gboard into [LiquidGboard](https://github.com/SenthilOMG1/LiquidGboard):
 liquid-glass keys and toolbar, Honor MagicOS haptics, the Mods settings screen, and Gboard features Google
-has not switched on for you. No APK is hosted here: Morphe patches the Gboard you download yourself.
+has not switched on for you. No APK is hosted here: Morphe patches the Gboard you already have.
+
+<p align="center"><img src="https://raw.githubusercontent.com/SenthilOMG1/LiquidGboard/main/media/demo.gif" width="320" alt="LiquidGboard: liquid glass keys, emoji panel and accent picker"></p>
+
+## Install
+
+<a href="https://morphe.software/add-source?github=SenthilOMG1/LiquidGboard-Morphe">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+</a>
+
+1. Tap the button above, or in Morphe Manager open **Sources**, tap **+** and add `https://github.com/SenthilOMG1/LiquidGboard-Morphe`.
+2. Open **Apps > Gboard** and pick a version listed under *LiquidGboard patches*. If your phone already has that
+   version, **Use installed app** saves you a download.
+3. Tap **Patch**, then **Install**. Turn LiquidGboard on in Android's keyboard settings and switch to it.
+
+It installs beside Gboard as a separate keyboard with its own settings and learned words.
+
+Prefer one app that does everything? The
+[LiquidGboard Installer](https://github.com/SenthilOMG1/LiquidGboard/releases/latest) makes the same keyboard without
+Morphe. The two install as separate keyboards.
+
+**Not in the Morphe version:** Rambler voice typing. It needs a voice module from Google that these patches cannot
+include; the installer can add it from a file you download yourself.
+
+**Phones other than Honor** get LiquidGboard's own drawn glass instead of Honor's system glass. The Morphe version has
+only been tested on an Honor Magic 8 Pro so far, so reports from other phones are welcome.
 
 ## Patches
 
@@ -34,14 +59,13 @@ The keyboard code (the extension) is the `helper/` folder of
 to a release, so Morphe and the installer ship the same keyboard:
 
 ```
-git clone --recurse-submodules <this repo>
+git clone --recurse-submodules https://github.com/SenthilOMG1/LiquidGboard-Morphe
 ANDROID_HOME=<sdk> ./gradlew buildAndroid
 ```
 
 To develop against your own checkout, add `-Plgb.helperDir=<path to LiquidGboard>/helper`.
 
-The `.mpp` is written to `patches/build/libs/`. Apply it with Morphe Desktop or add the repo as a source in
-Morphe Manager. Gboard must be the merged (single) APK or an APKM bundle.
+The `.mpp` is written to `patches/build/libs/`. Apply it with Morphe Desktop or open it in Morphe Manager. Gboard can be a single APK or a split bundle.
 
 ## Reading the log
 
@@ -64,11 +88,5 @@ patches/src/main/kotlin/app/liquidgboard/patches/
   shared/         Gboard class and resource names, extension class names
 extensions/extension/   builds the helper code and the Honor stubs (stubs are compile-only)
 ```
-
-## Status
-
-Press haptics, key and popup glass, keyboard service hooks, flags, signature trust, analytics, multilingual,
-package rename, the Mods entry and the launcher icon are done and run on a real phone. Still open: Rambler
-dictation library option, non-Honor phone check.
 
 License: GPLv3 (see LICENSE). Not affiliated with Google, Honor or the Morphe project.

@@ -6,11 +6,11 @@ body:
   - type: markdown
     attributes:
       value: |
-        # Patches template bug report
+        # LiquidGboard patches bug report
 
         Before creating a new bug report, please keep the following in mind:
 
-        - **Do not submit a duplicate bug report**: Search for existing bug reports [here](https://github.com/MorpheApp/morphe-patches-template/issues?q=is%3Aissue).
+        - **Do not submit a duplicate bug report**: Search for existing bug reports [here](https://github.com/SenthilOMG1/LiquidGboard-Morphe/issues?q=is%3Aissue).
   - type: textarea
     attributes:
       label: Bug description
@@ -20,10 +20,16 @@ body:
         - Add images and videos if possible
     validations:
       required: true
+  - type: input
+    attributes:
+      label: Phone, Android version and Gboard version
+      placeholder: Honor Magic 8 Pro, Android 16, Gboard 18.6.3
+    validations:
+      required: true
   - type: textarea
     attributes:
       label: Error logs
-      description: Exceptions can be captured by running `logcat | grep AndroidRuntime` in a shell.
+      description: If patching failed, paste the log from Morphe Manager. If the keyboard crashed, `logcat | grep AndroidRuntime` in a shell shows why.
       render: shell
   - type: textarea
     attributes:
