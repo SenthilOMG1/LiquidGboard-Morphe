@@ -17,8 +17,11 @@ object GboardCompatibility {
         targets = listOf(
             // Fingerprints find targets by strings and shapes, so newer builds are expected to work.
             AppTarget(version = null, isExperimental = true),
-            AppTarget(version = "18.6.3.1002251336"),
-            AppTarget(version = "18.4.1.985164140"),
+            // Morphe Manager compares the full version name, build suffix included: without it, it calls
+            // these very versions "Unsupported".
+            AppTarget(version = "18.8.4.1022711984-release-arm64-v8a"),
+            AppTarget(version = "18.6.3.1002251336-release-arm64-v8a"),
+            AppTarget(version = "18.4.1.985164140-release-arm64-v8a"),
         )
     )
 }
