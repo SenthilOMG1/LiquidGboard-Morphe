@@ -30,11 +30,15 @@ match fails loudly instead of patching wrongly.
 ## Build
 
 The keyboard code (the extension) is the `helper/` folder of
-[LiquidGboard](https://github.com/SenthilOMG1/LiquidGboard). Point the build at a checkout:
+[LiquidGboard](https://github.com/SenthilOMG1/LiquidGboard), included as the git submodule `liquidgboard/` and pinned
+to a release, so Morphe and the installer ship the same keyboard:
 
 ```
-ANDROID_HOME=<sdk> ./gradlew buildAndroid -Plgb.helperDir=<path to LiquidGboard>/helper
+git clone --recurse-submodules <this repo>
+ANDROID_HOME=<sdk> ./gradlew buildAndroid
 ```
+
+To develop against your own checkout, add `-Plgb.helperDir=<path to LiquidGboard>/helper`.
 
 The `.mpp` is written to `patches/build/libs/`. Apply it with Morphe Desktop or add the repo as a source in
 Morphe Manager. Gboard must be the merged (single) APK or an APKM bundle.

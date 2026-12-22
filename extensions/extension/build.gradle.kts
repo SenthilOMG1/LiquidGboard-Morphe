@@ -8,11 +8,11 @@ android {
     sourceSets["main"].java.srcDir(layout.projectDirectory.dir(helperDir("src")))
 }
 
-// The keyboard code lives in the LiquidGboard repo (helper/). It is read from the git submodule at
-// ../../helper-src by default; point -Plgb.helperDir=<path to LiquidGboard/helper> at a checkout to
+// The keyboard code lives in the LiquidGboard repo (helper/). It is read from the git submodule
+// liquidgboard/ (pinned to a release) by default; point -Plgb.helperDir=<path to LiquidGboard/helper> at a checkout to
 // develop against it.
 fun helperDir(child: String): String =
-    (findProperty("lgb.helperDir") as String? ?: rootDir.resolve("helper-src").path) + "/" + child
+    (findProperty("lgb.helperDir") as String? ?: rootDir.resolve("liquidgboard/helper").path) + "/" + child
 
 // Stand-ins for Honor's hidden framework classes. They exist only so the helper compiles: the real
 // classes are on the phone, so they must never end up in the extension.

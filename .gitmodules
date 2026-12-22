@@ -1,0 +1,3 @@
+[submodule "liquidgboard"]
+	path = liquidgboard
+	url = https://github.com/SenthilOMG1/LiquidGboard.git
