@@ -27,7 +27,7 @@ val languageDownloadGuardPatch = bytecodePatch(
         request.method.addInstructions(
             0,
             """
-                invoke-static { p1, p2 }, $FLAGS->skipDownload(Ljava/lang/String;Ljava/lang/Object;)Z
+                invoke-static/range { p1 .. p2 }, $FLAGS->skipDownload(Ljava/lang/String;Ljava/lang/Object;)Z
                 move-result t0
                 if-eqz t0, :download
                 return-void

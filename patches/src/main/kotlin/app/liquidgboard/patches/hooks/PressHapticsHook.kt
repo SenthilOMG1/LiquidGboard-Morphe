@@ -38,14 +38,14 @@ val pressHapticsHook = bytecodePatch(
         // 2. The tap entry point tells the haptic engine which key view was pressed.
         PressEffectTapEntryFingerprint.method.addInstructions(
             0,
-            "invoke-static { p1 }, $HAPTICS->note(Landroid/view/View;)V",
+            "invoke-static/range { p1 .. p1 }, $HAPTICS->note(Landroid/view/View;)V",
         )
 
         // 3. The custom-strength path: play our own effect and skip Gboard's when we handled it.
         PressEffectCustomStrengthFingerprint.method.addInstructions(
             0,
             """
-                invoke-static { p1 }, $HAPTICS->vibrate(I)Z
+                invoke-static/range { p1 .. p1 }, $HAPTICS->vibrate(I)Z
                 move-result t0
                 if-eqz t0, :gboard_vibrates
                 return-void

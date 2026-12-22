@@ -23,7 +23,7 @@ val signatureTrustPatch = bytecodePatch(
         SignatureCheckFingerprint.method.addInstructions(
             0,
             """
-                invoke-static { p0, p1 }, $FLAGS->trusted(Landroid/content/Context;Ljava/lang/String;)Z
+                invoke-static/range { p0 .. p1 }, $FLAGS->trusted(Landroid/content/Context;Ljava/lang/String;)Z
                 move-result t0
                 if-eqz t0, :real_check
                 const/4 t0, 0x1

@@ -25,7 +25,7 @@ internal fun MutableClass.addGlassAttachHook(glassEntry: String): Boolean {
         parameters = emptyList(),
         smali = """
             invoke-super { p0 }, $superclass->onAttachedToWindow()V
-            invoke-static { p0 }, $GLASS->$glassEntry(Landroid/view/View;)V
+            invoke-static/range { p0 .. p0 }, $GLASS->$glassEntry(Landroid/view/View;)V
             return-void
         """,
     )

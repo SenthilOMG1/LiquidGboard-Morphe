@@ -41,7 +41,10 @@ Morphe Manager. Gboard must be the merged (single) APK or an APKM bundle.
 
 ## Reading the log
 
-Optional steps (analytics, multilingual limit, dark theme on service start, download guard, Rambler glow) skip instead of
+"Disable Gboard analytics" stops the patching if it cannot block analytics in your Gboard version: turn it off to
+patch without it.
+
+Optional steps (multilingual limit, dark theme on service start, download guard, Rambler glow) skip instead of
 failing when Gboard changed that code. Skips are printed in the Morphe log as `WARNING: Skipped "<step>": ...`
 (the Rambler glow and download guard only log at info level, since some builds legitimately lack them).
 
@@ -62,6 +65,6 @@ extensions/extension/   builds the helper code and the Honor stubs (stubs are co
 
 Press haptics, key and popup glass, keyboard service hooks, flags, signature trust, analytics, multilingual,
 package rename, the Mods entry and the launcher icon are done and run on a real phone. Still open: Rambler
-dictation library option, 18.4.1 and beta checks, non-Honor phone check.
+dictation library option, non-Honor phone check.
 
 License: GPLv3 (see LICENSE). Not affiliated with Google, Honor or the Morphe project.

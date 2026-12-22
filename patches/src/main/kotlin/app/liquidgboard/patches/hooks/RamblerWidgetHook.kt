@@ -21,7 +21,7 @@ val ramblerWidgetHook = bytecodePatch(
     dependsOn(liquidGboardExtensionPatch)
 
     execute {
-        val notify = "invoke-static { p0 }, $GLASS->ramblerWidget(Landroid/view/View;)V"
+        val notify = "invoke-static/range { p0 .. p0 }, $GLASS->ramblerWidget(Landroid/view/View;)V"
 
         listOf(RamblerDetachedFingerprint, RamblerVisibilityFingerprint).forEach { fingerprint ->
             val match = fingerprint.matchOrNull()

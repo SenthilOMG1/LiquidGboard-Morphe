@@ -26,7 +26,7 @@ val inputViewHook = bytecodePatch(
         InputViewTouchFingerprint.method.addInstructions(
             0,
             """
-                invoke-static { p0, p1 }, $HAPTICS->touchConsume(Landroid/view/View;Landroid/view/MotionEvent;)Z
+                invoke-static/range { p0 .. p1 }, $HAPTICS->touchConsume(Landroid/view/View;Landroid/view/MotionEvent;)Z
                 move-result t0
                 if-eqz t0, :gboard_handles_touch
                 const/4 t0, 0x1

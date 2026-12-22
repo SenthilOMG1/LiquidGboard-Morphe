@@ -38,7 +38,7 @@ val softKeyViewHook = bytecodePatch(
             returnType = "V",
             parameters = listOf("Landroid/graphics/drawable/Drawable;"),
             smali = """
-                invoke-static { p0, p1 }, $GLASS->keyBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;)Z
+                invoke-static/range { p0 .. p1 }, $GLASS->keyBackground(Landroid/view/View;Landroid/graphics/drawable/Drawable;)Z
                 move-result t0
                 if-eqz t0, :set_background
                 return-void

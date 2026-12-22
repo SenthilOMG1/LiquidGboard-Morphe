@@ -25,7 +25,7 @@ val imeServiceHook = bytecodePatch(
     execute {
         ImeUpdateSelectionFingerprint.method.addInstructions(
             0,
-            "invoke-static { p1, p3 }, $HAPTICS->selection(II)V",
+            "invoke-static/range { p1 .. p3 }, $HAPTICS->selection(III)V",
         )
 
         // Night mode must be set before Gboard reads the configuration to pick its theme.
@@ -35,7 +35,7 @@ val imeServiceHook = bytecodePatch(
         } else {
             create.method.addInstructions(
                 0,
-                "invoke-static { p0 }, $DARK_MODE->force(Landroid/content/Context;)V",
+                "invoke-static/range { p0 .. p0 }, $DARK_MODE->force(Landroid/content/Context;)V",
             )
         }
 
@@ -45,7 +45,7 @@ val imeServiceHook = bytecodePatch(
         } else {
             configurationChanged.method.addInstructions(
                 0,
-                "invoke-static { p0, p1 }, $DARK_MODE->force(Landroid/content/Context;Landroid/content/res/Configuration;)V",
+                "invoke-static/range { p0 .. p1 }, $DARK_MODE->force(Landroid/content/Context;Landroid/content/res/Configuration;)V",
             )
         }
     }

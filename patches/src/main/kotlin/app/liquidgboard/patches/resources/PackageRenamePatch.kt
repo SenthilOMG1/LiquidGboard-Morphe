@@ -2,12 +2,16 @@ package app.liquidgboard.patches.resources
 
 import app.liquidgboard.patches.shared.GboardCompatibility
 import app.liquidgboard.patches.shared.GboardResources
+import app.liquidgboard.patches.shared.descendants
 import app.morphe.patcher.patch.packageMetadata
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.patch.resourceXml
 import app.morphe.patcher.patch.stringOption
 
 private const val DEFAULT_PACKAGE = "com.liquidgboard.keyboard"
+
+/** Attributes that name the permission needed to reach a component. */
+private val GUARD_ATTRIBUTES = listOf("android:permission", "android:readPermission", "android:writePermission")
 
 /**
  * Installs the patched keyboard under its own package name, next to the user's Gboard (which keeps
@@ -36,15 +40,20 @@ val packageRenamePatch = resourcePatch(
         resourceXml(GboardResources.MANIFEST).use { manifest ->
             manifest.root.setAttribute("package", newPackage)
 
-            // Permissions the app declares ("<package>.SOMETHING"), and every use of them.
-            manifest.elements("permission").forEach { permission ->
-                val name = permission.attribute("android:name").orEmpty()
-                if (!name.startsWith("$oldPackage.")) return@forEach
-                val renamed = name.replaceFirst(oldPackage, newPackage)
-                permission.setAttribute("android:name", renamed)
-                manifest.elements("uses-permission")
-                    .firstOrNull { it.attribute("android:name") == name }
-                    ?.setAttribute("android:name", renamed)
+            // Gboard's own permissions ("<package>.SOMETHING"): where they are declared and requested, and on
+            // every component or provider path they guard.
+            manifest.root.descendants().toList().forEach { element ->
+                val attributes = if (element.tag == "permission" || element.tag == "uses-permission") {
+                    listOf("android:name") + GUARD_ATTRIBUTES
+                } else {
+                    GUARD_ATTRIBUTES
+                }
+                attributes.forEach { attribute ->
+                    val permission = element.attribute(attribute) ?: return@forEach
+                    if (permission.startsWith("$oldPackage.")) {
+                        element.setAttribute(attribute, newPackage + permission.removePrefix(oldPackage))
+                    }
+                }
             }
 
             // Content provider authorities must be unique on the device.
