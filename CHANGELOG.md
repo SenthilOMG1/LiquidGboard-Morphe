@@ -1,3 +1,9 @@
+## [1.0.4](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.0.3...v1.0.4) (2026-12-22)
+
+### 🐛 Bug Fixes
+
+* recommend Gboard 18.6.3, and offer the 18.8.4 beta as experimental ([3135d07](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/3135d070754ad56d4c121daf44e40f840fb2911e))
+
 ## 1.0.3 (2026-12-22)
 
 First public release. The same keyboard as LiquidGboard 1.4.26 (keyboard 1.04), made with Morphe.
