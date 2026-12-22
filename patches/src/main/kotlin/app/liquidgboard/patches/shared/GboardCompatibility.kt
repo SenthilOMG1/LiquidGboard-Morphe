@@ -19,7 +19,12 @@ object GboardCompatibility {
             AppTarget(version = null, isExperimental = true),
             // Morphe Manager compares the full version name, build suffix included: without it, it calls
             // these very versions "Unsupported".
-            AppTarget(version = "18.8.4.1022711984-release-arm64-v8a"),
+            // Gboard beta: works, but Morphe must not recommend it over the stable build.
+            AppTarget(
+                version = "18.8.4.1022711984-release-arm64-v8a",
+                isExperimental = true,
+                description = "Gboard beta",
+            ),
             AppTarget(version = "18.6.3.1002251336-release-arm64-v8a"),
             AppTarget(version = "18.4.1.985164140-release-arm64-v8a"),
         )

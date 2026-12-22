@@ -45,8 +45,8 @@ Gboard versions (arm64, Google-signed builds):
 | Version | Result |
 |---|---|
 | 18.4.1.985164140 | patches, typed on an Honor Magic 8 Pro: glass (docked and floating), haptics, typing |
-| 18.6.3.1002251336 | patches, typed on an Honor Magic 8 Pro: glass, haptics, Mods screen |
-| 18.8.4.1022711984 (beta line) | patches, typed on an Honor Magic 8 Pro: glass, haptics, typing, suggestions |
+| 18.6.3.1002251336 (recommended) | patches, typed on an Honor Magic 8 Pro: glass, haptics, Mods screen |
+| 18.8.4.1022711984 (Gboard beta, shown as experimental) | patches, typed on an Honor Magic 8 Pro: glass, haptics, typing, suggestions |
 | 17.0.9 (older system build) | not supported: fails loudly, nothing is patched half-way |
 
 Fingerprints use strings and shapes, not obfuscated names. Gboard 18.4 and later is the target; anything that does not
