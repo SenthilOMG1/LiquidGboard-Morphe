@@ -130,4 +130,3 @@ node_modules/
 # Ignore IDEA files
 .idea/
 local.properties
-.github/workflows/
