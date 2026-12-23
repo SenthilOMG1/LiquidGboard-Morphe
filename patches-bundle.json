@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-22T16:53:22",
-  "description": "## [1.0.4](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.0.3...v1.0.4) (2026-12-22)\n\n### 🐛 Bug Fixes\n\n* recommend Gboard 18.6.3, and offer the 18.8.4 beta as experimental ([3135d07](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/3135d070754ad56d4c121daf44e40f840fb2911e))",
-  "download_url": "https://github.com/SenthilOMG1/LiquidGboard-Morphe/releases/download/v1.0.4/patches-1.0.4.mpp",
+  "created_at": "2026-12-23T10:02:08",
+  "description": "## [1.1.0](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.0.4...v1.1.0) (2026-12-23)\n\n### ✨ New Features\n\n* LiquidGboard 1.05 with Pure mode, new glass for all phones, aligned number pads ([780a3a6](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/780a3a6beae27e3fda2f2d248f6c6909c7aac475))",
+  "download_url": "https://github.com/SenthilOMG1/LiquidGboard-Morphe/releases/download/v1.1.0/patches-1.1.0.mpp",
   "signature_download_url": "",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "public_key": "tq1rc5oabd2A5SNHxMQChetSwlddVgINt0lj2COWpVs="
 }
