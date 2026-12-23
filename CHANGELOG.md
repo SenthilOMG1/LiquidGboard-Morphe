@@ -1,3 +1,9 @@
+## [1.1.1](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.1.0...v1.1.1) (2026-12-23)
+
+### 🐛 Bug Fixes
+
+* LiquidGboard 1.06, floating keyboard carries emoji and voice, no number row in password boxes in Pure mode ([b696a4a](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/b696a4ac8ed32dec9508ddbec4034dd209e44e5c))
+
 ## [1.1.0](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.0.4...v1.1.0) (2026-12-23)
 
 ### ✨ New Features
