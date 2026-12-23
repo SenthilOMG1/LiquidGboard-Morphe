@@ -1,3 +1,9 @@
+## [1.1.0](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.0.4...v1.1.0) (2026-12-23)
+
+### ✨ New Features
+
+* LiquidGboard 1.05 with Pure mode, new glass for all phones, aligned number pads ([780a3a6](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/780a3a6beae27e3fda2f2d248f6c6909c7aac475))
+
 ## [1.0.4](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.0.3...v1.0.4) (2026-12-22)
 
 ### 🐛 Bug Fixes
