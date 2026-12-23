@@ -4,6 +4,7 @@ import app.liquidgboard.patches.hooks.imeServiceHook
 import app.liquidgboard.patches.hooks.inputViewHook
 import app.liquidgboard.patches.hooks.popupViewHook
 import app.liquidgboard.patches.hooks.pressHapticsHook
+import app.liquidgboard.patches.hooks.pureModeHook
 import app.liquidgboard.patches.hooks.ramblerWidgetHook
 import app.liquidgboard.patches.hooks.softKeyViewHook
 import app.liquidgboard.patches.shared.GboardCompatibility
@@ -33,6 +34,7 @@ val liquidGboardPatch = bytecodePatch(
         popupViewHook,
         imeServiceHook,
         ramblerWidgetHook,
+        pureModeHook,
         signatureTrustPatch,
         hiddenFeatureFlagsPatch,
         languageDownloadGuardPatch,

@@ -33,7 +33,7 @@ only been tested on an Honor Magic 8 Pro so far, so reports from other phones ar
 
 | Patch | Default | What it does |
 |---|---|---|
-| LiquidGboard | on | Glass on the keyboard, keys, popups and toolbar; Honor haptics; Mods settings; hidden Gboard features |
+| LiquidGboard | on | Glass on the keyboard, keys, popups and toolbar; Honor haptics; Mods settings with Pure mode (letters, space and return only); hidden Gboard features |
 | Install beside Gboard | on | Installs under its own package (`packageName` option, default `com.liquidgboard.keyboard`) so your Gboard keeps its settings and words |
 | Disable Gboard analytics | on | Points Gboard's Clearcut logging at a dead service action |
 | Disable Gboard telemetry components | on | Turns off Gboard's debug, bug-report and federated-training components |
@@ -45,7 +45,7 @@ Gboard versions (arm64, Google-signed builds):
 | Version | Result |
 |---|---|
 | 18.4.1.985164140 | patches, typed on an Honor Magic 8 Pro: glass (docked and floating), haptics, typing |
-| 18.6.3.1002251336 (recommended) | patches, typed on an Honor Magic 8 Pro: glass, haptics, Mods screen |
+| 18.6.3.1002251336 (recommended) | patches, typed on an Honor Magic 8 Pro: glass, haptics, Mods screen, Pure mode |
 | 18.8.4.1022711984 (Gboard beta, shown as experimental) | patches, typed on an Honor Magic 8 Pro: glass, haptics, typing, suggestions |
 | 17.0.9 (older system build) | not supported: fails loudly, nothing is patched half-way |
 
