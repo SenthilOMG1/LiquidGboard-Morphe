@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-29T12:50:48",
-  "description": "## [1.2.0](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.1.1...v1.2.0) (2026-12-29)\n\n### ✨ New Features\n\n* LiquidGboard 1.07, clear glass with optional real refraction, Pure mode round two ([677d570](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/677d57018273decc27ddf3e823c3bdda51cd259b))",
-  "download_url": "https://github.com/SenthilOMG1/LiquidGboard-Morphe/releases/download/v1.2.0/patches-1.2.0.mpp",
+  "created_at": "2026-12-29T16:35:37",
+  "description": "## [1.2.1](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.2.0...v1.2.1) (2026-12-29)\n\n### 🐛 Bug Fixes\n\n* LiquidGboard 1.08, voice buttons start Rambler when it is chosen, Pure mode key reads 123 ([bfd975a](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/bfd975ad4d9b1389b8d25b973fb07d3e4f6cfde6))",
+  "download_url": "https://github.com/SenthilOMG1/LiquidGboard-Morphe/releases/download/v1.2.1/patches-1.2.1.mpp",
   "signature_download_url": "",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "public_key": "tq1rc5oabd2A5SNHxMQChetSwlddVgINt0lj2COWpVs="
 }
