@@ -31,6 +31,18 @@ val modsActivityManifestPatch = resourcePatch(
                 setAttribute("android:taskAffinity", "")
             }
 
+            // Real refraction (off by default): Shizuku announces itself here. Only the system and the
+            // shell may call it.
+            application.appendChild("provider") {
+                setAttribute("android:name", "com.liquidglass.kb.LiveProvider")
+                setAttribute("android:authorities", manifest.root.attribute("package") + ".shizuku")
+                setAttribute("android:exported", "true")
+                setAttribute("android:permission", "android.permission.INTERACT_ACROSS_USERS_FULL")
+            }
+            manifest.root.appendChild("uses-permission") {
+                setAttribute("android:name", "moe.shizuku.manager.permission.API_V23")
+            }
+
             application.setAttribute("android:allowBackup", "false")
             application.setAttribute("android:label", GboardResources.APP_LABEL)
 

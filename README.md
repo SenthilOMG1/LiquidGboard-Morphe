@@ -29,6 +29,10 @@ include; the installer can add it from a file you download yourself.
 **Phones other than Honor** get LiquidGboard's own drawn glass instead of Honor's system glass. The Morphe version has
 only been tested on an Honor Magic 8 Pro so far, so reports from other phones are welcome.
 
+**Optional real refraction** (off by default) lets that drawn glass bend the app behind the keys. It needs
+[Shizuku](https://github.com/RikkaApps/Shizuku), so the patched keyboard declares Shizuku's permission. While the keyboard
+is open it looks at the app under it; the pictures stay in memory and are never saved or sent.
+
 ## Patches
 
 | Patch | Default | What it does |
