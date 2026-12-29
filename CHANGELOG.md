@@ -1,3 +1,9 @@
+## [1.2.1](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.2.0...v1.2.1) (2026-12-29)
+
+### 🐛 Bug Fixes
+
+* LiquidGboard 1.08, voice buttons start Rambler when it is chosen, Pure mode key reads 123 ([bfd975a](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/bfd975ad4d9b1389b8d25b973fb07d3e4f6cfde6))
+
 ## [1.2.0](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.1.1...v1.2.0) (2026-12-29)
 
 ### ✨ New Features
