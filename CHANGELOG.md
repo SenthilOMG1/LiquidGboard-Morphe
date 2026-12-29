@@ -1,3 +1,9 @@
+## [1.2.0](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.1.1...v1.2.0) (2026-12-29)
+
+### ✨ New Features
+
+* LiquidGboard 1.07, clear glass with optional real refraction, Pure mode round two ([677d570](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/677d57018273decc27ddf3e823c3bdda51cd259b))
+
 ## [1.1.1](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.1.0...v1.1.1) (2026-12-23)
 
 ### 🐛 Bug Fixes
