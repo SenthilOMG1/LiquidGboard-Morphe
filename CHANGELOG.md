@@ -1,3 +1,9 @@
+## [1.2.2](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.2.1...v1.2.2) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* LiquidGboard 1.10, copied text stands in the middle of the bar, Arabic letters centred, no emoji key in address boxes ([2d45de6](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/2d45de61f0d35ce38742c7824669c73269e74673))
+
 ## [1.2.1](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.2.0...v1.2.1) (2026-12-29)
 
 ### 🐛 Bug Fixes
