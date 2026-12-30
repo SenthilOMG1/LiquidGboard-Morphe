@@ -1,8 +1,8 @@
 {
-  "created_at": "2026-12-29T16:35:37",
-  "description": "## [1.2.1](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.2.0...v1.2.1) (2026-12-29)\n\n### 🐛 Bug Fixes\n\n* LiquidGboard 1.08, voice buttons start Rambler when it is chosen, Pure mode key reads 123 ([bfd975a](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/bfd975ad4d9b1389b8d25b973fb07d3e4f6cfde6))",
-  "download_url": "https://github.com/SenthilOMG1/LiquidGboard-Morphe/releases/download/v1.2.1/patches-1.2.1.mpp",
+  "created_at": "2026-12-30T15:37:15",
+  "description": "## [1.2.2](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.2.1...v1.2.2) (2026-12-30)\n\n### 🐛 Bug Fixes\n\n* LiquidGboard 1.10, copied text stands in the middle of the bar, Arabic letters centred, no emoji key in address boxes ([2d45de6](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/2d45de61f0d35ce38742c7824669c73269e74673))",
+  "download_url": "https://github.com/SenthilOMG1/LiquidGboard-Morphe/releases/download/v1.2.2/patches-1.2.2.mpp",
   "signature_download_url": "",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "public_key": "tq1rc5oabd2A5SNHxMQChetSwlddVgINt0lj2COWpVs="
 }
