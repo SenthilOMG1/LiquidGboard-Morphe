@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.2.2...v1.3.0) (2026-12-31)
+
+### ✨ New Features
+
+* LiquidGboard 1.11 — faster glass on lower-end phones, large-font fixes, glass clipboard, tab selector ([18f54da](https://github.com/SenthilOMG1/LiquidGboard-Morphe/commit/18f54da3bbf168ccca05ef985ab9cb0589ce9a28))
+
 ## [1.2.2](https://github.com/SenthilOMG1/LiquidGboard-Morphe/compare/v1.2.1...v1.2.2) (2026-12-30)
 
 ### 🐛 Bug Fixes
